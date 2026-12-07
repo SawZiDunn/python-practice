@@ -1,0 +1,38 @@
+<html>
+    <body>
+        <h1>Blogs</h1>
+        {% for blog in blogs%}
+        <p>ID: {{blog.id}}</p>
+        <p>Title: {{blog.title}}</p>
+        <p>Content: {{blog.content}}</p>
+        <form action="blogs/{{blog.id}}">
+            <button type="button" id="edit-btn">Edit</button>
+        </form>
+        <form action="blogs/{{blog.id}}" method="POST">
+            <button type="submit" id="delete-btn">Delete</button>
+        </form>
+        {% endfor %}
+
+        <form action="/blogs" method="POST">
+            <label>id: </label>
+            <input type="number" name="id" />
+
+            <label>title: </label>
+            <input type="text" name="title" />
+
+            <label>content: </label>
+            <textarea name="content"></textarea>
+
+            <input type="submit" />
+        </form>
+    </body>
+    <script>
+        <!-- document.getElementById("edit-btn").addEventListener("click", () => {
+            deleteBlog;
+        });
+
+        function deleteBlog(blogId) {
+            fetch();
+        } -->
+    </script>
+</html>

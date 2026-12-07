@@ -1,0 +1,61 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity Student {
+  +student_id : int <<PK>>
+  name : string
+  email : string
+  date_of_birth : date
+  enrollment_year : int
+}
+
+entity Department {
+  +dept_id : int <<PK>>
+  name : string
+  office : string
+}
+
+entity Instructor {
+  +instructor_id : int <<PK>>
+  name : string
+  email : string
+  rank : string
+}
+
+entity Course {
+  +course_id : int <<PK>>
+  title : string
+  credits : int
+}
+
+entity Section {
+  +section_id : int <<PK>>
+  semester : string
+  year : int
+}
+
+entity Enrollment {
+  +enrollment_id : int <<PK>>
+  grade : string
+  enroll_date : date
+}
+
+entity Classroom {
+  +room_id : int <<PK>>
+  building : string
+  capacity : int
+}
+
+' Relationships
+Department ||--o{ Course : offers
+Department ||--o{ Instructor : employs
+
+Course ||--o{ Section : has
+Instructor ||--o{ Section : teaches
+Classroom ||--o{ Section : scheduled_in
+
+Student ||--o{ Enrollment : makes
+Section ||--o{ Enrollment : contains
+
+@enduml

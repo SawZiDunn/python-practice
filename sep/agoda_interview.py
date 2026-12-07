@@ -5,11 +5,11 @@ class Booking:
         self.checkin = checkin
         self.checkout = checkout
 
-    def conflicts_with(self, other):
+    def conflicts_with(self, other: Booking):
         """Check if this booking overlaps with another booking."""
         return not (self.checkout < other.checkin or self.checkin > other.checkout)
 
-    def __repr__(self):
+    def __str__(self):
         return f"  Booking ID: {self.booking_id} | {self.checkin} -> {self.checkout}"
 
 
@@ -38,7 +38,7 @@ class Hotel:
         print(f"Booking ID {booking_id} not found in hotel '{self.name}'.")
         return False
 
-    def __repr__(self):
+    def __str__(self):
         if not self.bookings:
             return f"Hotel: {self.name}\n  No current bookings."
         bookings_str = "\n".join(str(b) for b in self.bookings)
