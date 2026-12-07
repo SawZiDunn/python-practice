@@ -1,6 +1,6 @@
 x = 0
 def new():
-    # global x
+    global x
     x = 5
 
 new()
